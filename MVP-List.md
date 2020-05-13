@@ -1,6 +1,6 @@
 # MVP List
 
-desc.
+(The Executive Table desc.)
 
 ### **1. User Credential Management**
 * Users can sign-up for an account
