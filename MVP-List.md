@@ -1,6 +1,6 @@
 # MVP List
 
-(The Executive Table desc.)
+The Executive Table provides a pre-startup platform to connect people who have business ideas they’d like to pursue, but lack the team to complete them. We also provide the community with a more personalized networking opportunity for individuals to discuss professional goals, provide each other resources/support, and come together to build professional skills.
 
 ### **1. User Credential Management**
 * Users can sign-up for an account
