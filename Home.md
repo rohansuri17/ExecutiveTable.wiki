@@ -1,6 +1,6 @@
-Welcome to the ExecutiveTable wiki!
+Welcome to the TheExecutiveTable wiki!
 
-# ExecutiveTable Design Documents
+# TheExecutiveTable Design Documents
 
 * [MVP List](https://github.com/rohansuri17/ExecutiveTable/wiki/MVP-List)
 * [Schema](https://github.com/rohansuri17/ExecutiveTable/wiki/Schema)
