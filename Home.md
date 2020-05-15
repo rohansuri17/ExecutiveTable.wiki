@@ -4,4 +4,4 @@ Welcome to the ExecutiveTable wiki!
 
 * [MVP List](https://github.com/rohansuri17/ExecutiveTable/wiki/MVP-List)
 * [Schema](https://github.com/rohansuri17/ExecutiveTable/wiki/Schema)
-* [ERD] (https://github.com/rohansuri17/ExecutiveTable/wiki/Entity-Relational-Diagram)
+* [ERD](https://github.com/rohansuri17/ExecutiveTable/wiki/Entity-Relational-Diagram)
