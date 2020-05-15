@@ -33,7 +33,7 @@
 * index on `id`
 * index on `user_profile_id`
 
-## `Work Experience`
+## `WorkExperience`
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
@@ -58,7 +58,7 @@
 * index on `owner`, references `users` table
 * index on `startup_profile_id`
 
-## `Startup Profile`
+## `StartupProfile`
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
@@ -67,7 +67,7 @@
 * index on `id`
 * index on `startup_id`
 
-## `Job Titles`
+## `JobTitles`
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
