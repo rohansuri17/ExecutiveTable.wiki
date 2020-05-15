@@ -9,13 +9,16 @@
 |`email`|string|not null, unique|
 |`password_digest`|string|not null|
 |`profile_id`|integer|not null, foreign key|
+|`startup_id`|integer|not null, foreign key|
 * index on `id`
 * index on `profile_id`
+* index on `startup_id`
 
 ## `UserProfile`
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
+|`profile_description`|text||
 |`user_id`|integer|not null, foreign key|
 * index on `id`
 * index on `user_id`
@@ -31,7 +34,7 @@
 |`end_date`|date|not null|
 |`user_profile_id`|integer|not null, foreign key|
 * index on `id`
-* index on `user_profile_id`
+* index on `user_profile_id`, references `UserProfile` table
 
 ## `WorkExperience`
 |Column Name|Data type|Details|
@@ -44,7 +47,7 @@
 |`job_description`|text||
 |user_profile_id`|integer|not null, foreign key|
 * index on `id`
-* index on `user_profile_id`
+* index on `user_profile_id`, references `UserProfile` table
 
 ## `Startup`
 |Column Name|Data type|Details|
