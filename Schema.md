@@ -87,10 +87,13 @@
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
-|`sender`|integer|not null, foreign key|
-|`receiver`|integer|not null, foreign key|
-* index on `sender`, references `users` table
-* index on `receiver`, references `users` table
+|`user_id`|integer|foreign key|
+|`profile_id`|integer|foreign key|
+|`startup_id`|integer|foreign key|
+* index on `id`
+* index on `user_id`
+* index on `profile_id`
+* index on `startup_id`
 
 ## `PrivateMessages`
 |Column Name|Data type|Details|
@@ -98,5 +101,29 @@
 |`id`|integer|not null, primary key|
 |`message`|string||
 |`connection_id`|integer|not null, foreign key|
+|`user_sender`|integer|foreign key|
+|`user_receiver`|integer|foreign key|
+|`startup_sender`|integer|foreign key|
+|`startup_receiver`|integer|foreign key|
 * index on `connection_id`
+* index on `user_sender`, references `Users` table
+* index on `user_receiver`, references `Users` table
+* index on `startup_sender`, references `Startup` table
+* index on `startup_receiver`, references `Startup` table
 
+## `UserMessageBoard`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`user_id`|integer|not null, foreign key|
+|`profile_id`|integer|not null, foreign key|
+|`message_board_id`|integer|not null, foreign key|
+* index on `id`
+* index on `profile_id`
+* index on `message_board_id`
+
+## `MessageBoard`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`board_name`|string|not null|
