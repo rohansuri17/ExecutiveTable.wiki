@@ -9,10 +9,12 @@
 |`email`|string|not null, unique|
 |`password_digest`|string|not null|
 |`profile_id`|integer|not null, foreign key|
-|`startup_id`|integer|not null, foreign key|
+|`startup_id`|integer|foreign key|
+|`startup_role_id`|integer|foreign key|
 * index on `id`
 * index on `profile_id`
 * index on `startup_id`
+* index on `startup_role_id`
 
 ## `UserProfile`
 |Column Name|Data type|Details|
@@ -55,7 +57,6 @@
 |`id`|integer|not null, primary key|
 |`name`|string|not null|
 |`owner`|integer|not null, foreign key|
-|`team_members`|array|list of foreign_keys|
 |`startup_profile_id`|integer|not null, foreign key|
 * index on `id`
 * index on `owner`, references `users` table
@@ -70,17 +71,17 @@
 * index on `id`
 * index on `startup_id`
 
-## `JobTitles`
+## `StartupRoles`
 |Column Name|Data type|Details|
 |-|-|-|
 |`id`|integer|not null, primary key|
-|`title`|string|not null|
-|`description`|string|not null|
-|`skills`|text|not null|
-|`qualifications`|text||
+|`role_title`|string|not null|
+|`role_description`|string|not null|
 |`startup_id`|integer|not null, foreign key|
+|`role_employee`|integer|foreign key|
 * index on `id`
 * index on `startup_id`
+* index on `role_employee`, references `Users` table
 
 ## `Connections`
 |Column Name|Data type|Details|
