@@ -78,3 +78,21 @@
 |`startup_id`|integer|not null, foreign key|
 * index on `id`
 * index on `startup_id`
+
+## `Connections`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`sender`|integer|not null, foreign key|
+|`receiver`|integer|not null, foreign key|
+* index on `sender`, references `users` table
+* index on `receiver`, references `users` table
+
+## `PrivateMessages`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`message`|string||
+|`connection_id`|integer|not null, foreign key|
+* index on `connection_id`
+
