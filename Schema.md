@@ -1,0 +1,80 @@
+# Database Schema
+
+## `Users`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`first_name`|string|not null|
+|`last_name`|string|not null|
+|`email`|string|not null, unique|
+|`password_digest`|string|not null|
+|`profile_id`|integer|not null, foreign key|
+* index on `id`
+* index on `profile_id`
+
+## `UserProfile`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`user_id`|integer|not null, foreign key|
+* index on `id`
+* index on `user_id`
+
+## `Education`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`institution`|string|not null|
+|`education_level`|string||
+|`major`|string||
+|`start_date`|date|not null|
+|`end_date`|date|not null|
+|`user_profile_id`|integer|not null, foreign key|
+* index on `id`
+* index on `user_profile_id`
+
+## `Work Experience`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`company_name`|string|not null|
+|`job_title`|string|not null|
+|`start_date`|date|not null|
+|`end_date`|date||
+|`job_description`|text||
+|user_profile_id`|integer|not null, foreign key|
+* index on `id`
+* index on `user_profile_id`
+
+## `Startup`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`name`|string|not null|
+|`owner`|integer|not null, foreign key|
+|`team_members`|array|list of foreign_keys|
+|`startup_profile_id`|integer|not null, foreign key|
+* index on `id`
+* index on `owner`, references `users` table
+* index on `startup_profile_id`
+
+## `Startup Profile`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`description`|string|not null|
+|`startup_id`|integer|not null, foreign key|
+* index on `id`
+* index on `startup_id`
+
+## `Job Titles`
+|Column Name|Data type|Details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`title`|string|not null|
+|`description`|string|not null|
+|`skills`|text|not null|
+|`qualifications`|text||
+|`startup_id`|integer|not null, foreign key|
+* index on `id`
+* index on `startup_id`
